@@ -2971,19 +2971,22 @@
         </div>
     </footer>
 
-    <!-- ===== AKCIÓS FELUGRÓ – Black Friday, 2026. november 20–27. =====
-         A felugró 2026. november 28-ától automatikusan nem jelenik meg (lásd a scriptet,
+    <!-- ===== AKCIÓS FELUGRÓ – Karácsonyi ajándékutalvány, 2026. december =====
+         A felugró 2026. december 25-étől automatikusan nem jelenik meg (lásd a scriptet,
          "lejarat"). Utána ez a blokk, a script "Akciós felugró" része és a
-         black-friday-2026-11.jpg kép is törölhető a repóból. -->
-    <div id="akcio-popup" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Black Friday a Főnixben – 50–60% kedvezmény a gépi testkezelésekre, november 20–27.">
+         karacsonyi-ajandekutalvany-2026-12.jpg kép is törölhető a repóból.
+         A képre vagy a gombra kattintva az oldal Ajándékutalványok szekciója nyílik meg
+         (openUtalvany). -->
+    <div id="akcio-popup" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Karácsonyi ajándékutalvány a Főnix Vitalitás Központban">
         <div class="absolute inset-0 bg-fonix-dark/85 backdrop-blur-sm" onclick="closeAkcioPopup()"></div>
-        <div class="relative max-w-[480px] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-fonix-gold/40 bg-[#0f2a1f]">
+        <div class="relative max-w-[480px] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-fonix-gold/40 bg-[#313130]">
             <button type="button" onclick="closeAkcioPopup()" aria-label="Bezárás" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-fonix-dark/80 text-white text-lg flex items-center justify-center border border-white/30 hover:bg-fonix-gold hover:border-fonix-gold transition focus:outline-none focus:ring-2 focus:ring-fonix-gold">
                 <i class="fas fa-xmark"></i>
             </button>
-            <img src="black-friday-2026-11.jpg" width="1080" height="1920" class="block w-auto h-auto max-w-full max-h-[80vh] sm:max-h-[82vh] mx-auto" alt="Black Friday a Főnix Vitalitás Központban, november 20–27.: 50–60% kedvezmény a gépi testkezelésekre. EMS Intimfotel –60%: 5 alkalom 17.800 Ft (44.500 Ft helyett), 10 alkalom 32.200 Ft (80.500 Ft helyett). Gépi nyirokmasszázs –60%: 5 alkalom 15.560 Ft (38.900 Ft helyett), 10 alkalom 29.400 Ft (73.500 Ft helyett). Kombinált testkezelés –50%: 4 alkalom 34.450 Ft (68.900 Ft helyett). Alpha melegterápiás kezelés –60%: 5 alkalom 17.800 Ft (44.500 Ft helyett), 10 alkalom 32.200 Ft (80.500 Ft helyett). Az akció november 20–27. között érvényes, a megvásárolt bérletek 2027. március 31-ig használhatók fel. Időpont és érdeklődés: 06 20 465 4525. 2013 Pomáz, Beniczky utca 4.">
-            <div class="p-3 text-center">
-                <a href="tel:+36204654525" class="inline-flex items-center gap-2 bg-fonix-gold text-fonix-dark font-bold px-6 py-3 rounded-full uppercase tracking-wider text-xs sm:text-sm hover:bg-white transition"><i class="fas fa-phone"></i> Hívj: 06 20 465 4525</a>
+            <img src="karacsonyi-ajandekutalvany-2026-12.jpg" width="1080" height="1350" fetchpriority="high" onclick="closeAkcioPopup(); openUtalvany();" class="block w-auto h-auto max-w-full max-h-[74vh] sm:max-h-[76vh] mx-auto cursor-pointer" alt="Karácsonyi ajándékutalvány a Főnix Vitalitás Központban: hasznos ajándék a szeretteidnek. Az utalványt te állítod össze: egy kezelés, egy bérlet vagy több szolgáltatás együtt. Választható masszázs, aromaterápiás masszázs, gépi testkezelés bérlet, pedikűr és manikűr, kozmetika. Nyomtatott utalvány, rögtön a fa alá teheted. Rendeld meg online vagy a recepción! Pomáz, Beniczky utca 4. Telefon: 06 20 465 4525.">
+            <div class="px-3 pt-3 pb-4 text-center">
+                <a href="#ajandekutalvany" onclick="closeAkcioPopup(); openUtalvany(); return false;" class="inline-flex items-center gap-2 bg-fonix-gold text-fonix-dark font-bold px-5 sm:px-6 py-3 rounded-full uppercase tracking-wider text-xs sm:text-sm hover:bg-white transition"><i class="fas fa-gift"></i> Részletek és megrendelés</a>
+                <p class="mt-2.5 text-xs text-white/70">Kérdésed van? Hívj: <a href="tel:+36204654525" class="text-fonix-gold font-semibold hover:underline whitespace-nowrap">06 20 465 4525</a></p>
             </div>
         </div>
     </div>
@@ -3144,7 +3147,7 @@
             const p = document.getElementById('akcio-popup');
             if (p) p.classList.add('hidden');
             document.body.style.overflow = '';
-            try { sessionStorage.setItem('fonixAkcioLatva', 'black-friday-2026-11'); } catch (e) {}
+            try { sessionStorage.setItem('fonixAkcioLatva', 'karacsonyi-utalvany-2026-12'); } catch (e) {}
         }
         function closeHirlevelPopup() {
             const p = document.getElementById('hirlevel-popup');
@@ -3156,13 +3159,15 @@
             closeHirlevelPopup();
         }
         (function () {
-            // --- Akciós felugró: Black Friday (2026. november 20–27.) ---
-            // 2026. november 28-ától a felugró már nem jelenik meg.
-            const lejarat = new Date('2026-11-28T00:00:00');
+            // --- Akciós felugró: karácsonyi ajándékutalvány (2026. december) ---
+            // 2026. december 25-étől a felugró már nem jelenik meg.
+            // Aki az utalvány kampánylinkjén (/#ajandekutalvany) érkezik, annak nem ugrik fel,
+            // mert nála az utalvány szekció magától megnyílik.
+            const lejarat = new Date('2026-12-25T00:00:00');
             const akcio = document.getElementById('akcio-popup');
             let akcioLatva = false;
-            try { akcioLatva = sessionStorage.getItem('fonixAkcioLatva') === 'black-friday-2026-11'; } catch (e) {}
-            if (akcio && new Date() < lejarat && !akcioLatva && !fonixPopupVoltMar()) {
+            try { akcioLatva = sessionStorage.getItem('fonixAkcioLatva') === 'karacsonyi-utalvany-2026-12'; } catch (e) {}
+            if (akcio && new Date() < lejarat && !akcioLatva && !fonixPopupVoltMar() && window.location.hash !== '#ajandekutalvany') {
                 setTimeout(function () {
                     akcio.classList.remove('hidden');
                     document.body.style.overflow = 'hidden';
