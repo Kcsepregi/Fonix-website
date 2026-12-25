@@ -1856,13 +1856,15 @@
                 <p class="mt-4 text-fonix-dark/70 font-medium">Betekintés központunk hangulatába</p>
             </div>
             <!-- ===== IMAZSVIDEO (Muti kerese, 2026.12.14.) =====
-                 Addig nem latszik, amig a data-youtube ures. A video YouTube-feltoltese utan a linkben a
-                 "v=" utani 11 karaktert kell beirni, pl. data-youtube="AbCdEfGhIjK".
-                 A lejatszo csak kattintasra toltodik be (suti csak akkor kerulhet a gepre). -->
-            <div id="imazsvideo" data-youtube="" class="hidden max-w-4xl mx-auto mb-12 rounded-xl overflow-hidden shadow-xl border-2 border-fonix-bg aspect-video relative bg-fonix-dark">
-                <button type="button" onclick="imazsvideoIndit()" aria-label="A Főnix bemutatkozó videójának lejátszása" class="absolute inset-0 w-full h-full group focus:outline-none">
-                    <img src="hero2.jpg" alt="" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500">
-                    <span class="absolute inset-0 flex items-center justify-center"><span class="w-20 h-20 rounded-full bg-fonix-gold text-white text-3xl flex items-center justify-center shadow-2xl group-hover:bg-fonix-green transition duration-300"><i class="fas fa-play ml-1"></i></span></span>
+                 A video a sajat tarhelyunkon van, a "video" mappaban (YouTube es sutik nelkul). 1 MB koruli darabokra van
+                 vagva, mert igy fel lehet tolteni a GitHubra, es gyorsabban indul. A lejatszo es a video csak
+                 kattintasra toltodik be. Csere: a "video" mappa imazsvideo* fajljait kell felulirni. -->
+            <div id="imazsvideo" class="max-w-4xl mx-auto mb-12 rounded-xl overflow-hidden shadow-xl border-2 border-fonix-bg aspect-video relative bg-fonix-dark">
+                <button type="button" onclick="imazsvideoIndit()" aria-label="A Főnix bemutatkozó videójának lejátszása" class="absolute inset-0 w-full h-full group focus:outline-none focus-visible:ring-4 focus-visible:ring-fonix-gold">
+                    <img src="video/imazsvideo-borito.jpg" width="1280" height="720" loading="lazy" alt="" class="w-full h-full object-cover">
+                    <span class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300"></span>
+                    <span class="absolute inset-0 flex items-center justify-center"><span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-fonix-gold text-white text-2xl md:text-3xl flex items-center justify-center shadow-2xl group-hover:bg-fonix-green transition duration-300"><i class="fas fa-play ml-1"></i></span></span>
+                    <span class="absolute bottom-3 right-3 md:bottom-4 md:right-4 bg-black/60 text-white text-xs md:text-sm font-bold rounded-full px-3 py-1">Bemutatkozó videó, 2 perc</span>
                 </button>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -3140,22 +3142,34 @@
             });
         }
 
-        // Imázsvideó a Galéria tetején: csak akkor látszik, ha meg van adva a YouTube-azonosító
-        (function () {
-            const v = document.getElementById('imazsvideo');
-            if (v && /^[\w-]{11}$/.test(v.getAttribute('data-youtube'))) v.classList.remove('hidden');
-        })();
+        // Imázsvideó a Galéria tetején: kattintásra jön létre a lejátszó, addig csak a borítókép töltődik be
         function imazsvideoIndit() {
-            const v = document.getElementById('imazsvideo');
-            if (!v) return;
-            const f = document.createElement('iframe');
-            f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-youtube') + '?autoplay=1&rel=0';
-            f.title = 'Főnix Vitalitás Központ bemutatkozó videó';
-            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-            f.allowFullscreen = true;
-            f.className = 'absolute inset-0 w-full h-full';
-            v.innerHTML = '';
-            v.appendChild(f);
+            const doboz = document.getElementById('imazsvideo');
+            if (!doboz) return;
+            const forras = 'video/imazsvideo.m3u8';
+            const v = document.createElement('video');
+            v.controls = true;
+            v.playsInline = true;
+            v.poster = 'video/imazsvideo-borito.jpg';
+            v.className = 'absolute inset-0 w-full h-full bg-black';
+            v.setAttribute('aria-label', 'Főnix Vitalitás Központ bemutatkozó videó');
+            doboz.innerHTML = '';
+            doboz.appendChild(v);
+            const lejatszas = function () { const p = v.play(); if (p) p.catch(function () {}); };
+            const kozvetlen = function () { v.src = forras; lejatszas(); };
+            // iPhone, iPad, Safari: a böngésző magától lejátssza. Máshol a hls.js segít.
+            if (/Apple/.test(navigator.vendor) && v.canPlayType('application/vnd.apple.mpegurl')) return kozvetlen();
+            const sc = document.createElement('script');
+            sc.src = 'video/hls.light.min.js';
+            sc.onload = function () {
+                if (!window.Hls || !Hls.isSupported()) return kozvetlen();
+                const hls = new Hls();
+                hls.on(Hls.Events.MANIFEST_PARSED, lejatszas);
+                hls.loadSource(forras);
+                hls.attachMedia(v);
+            };
+            sc.onerror = kozvetlen;
+            document.head.appendChild(sc);
         }
 
         // Nyitott harmonika magasságának újraszámítása átméretezéskor
